@@ -1,22 +1,21 @@
 // Import all SQL classes (Connection, PreparedStatement, ResultSet etc.)
 import java.sql.*;
 
-// BankDAOImp implements BankDAO interface
 public class BankDAOImp implements BankDAO {
 
-    // Database URL (connect to MySQL bank_db)
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/bank_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+    private static final String URL = System.getenv("DB_URL");
+    private static final String USER = System.getenv("DB_USER");
+    private static final String PASSWORD = System.getenv("DB_PASS");
 
-    // MySQL username
-    private static final String USER = "root";
-
-    // MySQL password (change this)
-   private static final String PASSWORD = "2406";
-
-    // This method creates and returns a database connection
     private Connection getConnection() throws Exception {
-        return DriverManager.getConnection(URL, USER, PASSWORD); // connect to DB
+
+        if (URL == null || USER == null || PASSWORD == null) {
+            throw new RuntimeException(
+                    "Environment variables not set! Please set DB_URL, DB_USER, DB_PASS"
+            );
+        }
+
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
     // ------------------- CREATE ACCOUNT -------------------
